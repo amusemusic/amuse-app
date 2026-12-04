@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko" class="app-osm">
-<head><!-- OS 휴대폰 앱 정식판: om_beta_build.js --prod 로 만든 파일 (원본 OSM_Min.html md5 71efb80dc99cd7d9476dbc5322e256f5) — 손으로 고치지 말 것 --><!--omsrc:eb7973ff8dcb71d25fcbfdc7594b750e:OSM,TeacherApp_CSS,OSM_CSS,TeacherApp_LogoFull,TeacherApp_Logo,OSM_JS-->
+<head><!-- OS 휴대폰 앱 정식판: om_beta_build.js --prod 로 만든 파일 (원본 OSM_Min.html md5 8543b487c1ab72a3bd7eb3ebbf6fc2a3) — 손으로 고치지 말 것 --><!--omsrc:211807fafd2000235cf245d6c74f791c:OSM,TeacherApp_CSS,OSM_CSS,TeacherApp_LogoFull,TeacherApp_Logo,OSM_JS-->
 <base target="_top">
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;unsafe-inline&#39;; connect-src &#39;self&#39; https://script.google.com/macros/s/AKfycbw1-I-KqG_h6MxDZRTI_wpmjphIUTiZnzNDlD84AZXInsvf931docQOK1kbZ3j9TCvB/exec https://script.googleusercontent.com; img-src &#39;self&#39; data: blob:; media-src &#39;self&#39; blob:; style-src &#39;self&#39; &#39;unsafe-inline&#39; https://cdn.jsdelivr.net; font-src &#39;self&#39; data: https://cdn.jsdelivr.net; worker-src &#39;self&#39;; manifest-src &#39;self&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;; object-src &#39;none&#39;">
@@ -3148,6 +3148,7 @@ var sid = p.studentId || x.studentId || "";
 if (id && id !== sid) delete state.details[id];
 });
 afterPayment(sid, false, x.fresh);
+if (Array.isArray(x.reportFailed) && x.reportFailed.length) window.alert(x.message);
 }, function (error) {
 pc.busy = false;
 if (mine !== sheetSeq) { toast(error.message, true); return; }
